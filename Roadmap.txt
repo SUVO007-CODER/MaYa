@@ -1,0 +1,33 @@
+Ekdom perfect decision! Sketchware-er block diye eto boro ebong complex kaj kora asombhob. Pura project ta "Add Source Directly" (ASD) block ba custom Java class create kore korlei app ta fast hobe ebong kono limitation thakbe na.
+Cholo, pure Java development-er drishtikon theke tomar Jarvis-er roadmap ta clear kore ni. Konkaj ta aage hobe ebong keno hobe, tar ekta step-by-step blueprint niche deoa holo:
+ 1. Project Setup & Permissions
+   Base skeleton toiri kora
+   Sobcheye aage Android system-ke bujhate hobe je ei app ta ordinary noy. Tomake AndroidManifest.xml-e giye kichu heavy permission nite hobe. Java code-er maddhome user-er theke ei permission gulo allow korate hobe:
+   * RECORD_AUDIO (Kotha shonar jonno)
+   * SYSTEM_ALERT_WINDOW (Screen-er upore vashar jonno)
+   * BIND_ACCESSIBILITY_SERVICE (Screen pora o touch korar jonno)
+ 2. Floating Window Service
+   UI / Interface banano
+   Jarvis-er kono main app screen thakbe na, thakbe ekta floating button (jemon chat head). Ekta Java Service class banate hobe jeta WindowManager use kore screen-er jekono jaygay ekta button vasiye rakhbe. Ei button-e tap korlei Jarvis active hobe.
+ 3. Native STT & TTS Engine
+   Kan ebong Mukh jukto kora
+   Floating button-e tap korle app jate kotha sune text-e convert korte pare tar jonno Java-te Android-er native SpeechRecognizer class setup korte hobe. R kaj shes hole uttor deoyar jonno TextToSpeech (TTS) class initialize korte hobe.
+ 4. AI Brain Integration
+   API Connection O JSON Parsing
+   Kotha shonar por sei text ta AI-er kache pathate hobe. Java-te HttpURLConnection ba OkHttp library use kore Gemini ba GPT API-te request pathanor code likhte hobe.
+   (Jemon: Tumi command dile, "Amar documentary channel-er jonno ekta notun video intro script likhe dao", Java ei text ta API-te pathabe ebong asha JSON response theke script ta ber kore TTS-ke bolte dibe).
+ 5. Basic Intents & System Control
+   Sadharon task gulo kora
+   Ebar action-er pala. Java-te Intent code likhe choto choto kaj gulo aage complete korte hobe:
+   * ACTION_VIEW diye onnya app (jemon Video Editor ba YouTube) open kora.
+   * CameraManager use kore flashlight on/off kora.
+   * System APIs use kore volume ba brightness komano/barano.
+ 6. Accessibility Service
+   The Superpower (Touch & Read)
+   Eta sobtheke complex part. Ekta notun Java class banate hobe jeta AccessibilityService extend korbe.
+   * AccessibilityNodeInfo use kore screen-er lekha gulo read korar logic likhte hobe.
+   * dispatchGesture method use kore screen-er X ebong Y coordinate-e auto-click ba swipe korar code likhte hobe.
+ 7. Foreground Service & Wake Word
+   24/7 Active rakha (Final Polish)
+   Sobkichu banano hoye gele, ei puro system take ekta Foreground Service-e wrap korte hobe jate Android OS app take background-e kill na kore dey. Erpor offline Wake Word (jemon Porcupine) Java-te integrate korte hobe jate "Hey Jarvis" bollei system start hoy.
+Ei roadmap dhore egole code kothao jhot pakiye jabe na ebong ekta module complete hole tobei next module-e kaj kora jabe.
